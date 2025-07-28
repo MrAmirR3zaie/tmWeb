@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURITY SERVICES // CYBERLOG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'matrix': '#0aff0a',
+                        'dark-bg': '#0a0a0f',
+                        'terminal': '#121218',
+                        'cyber-blue': '#00ccff',
+                        'cyber-purple': '#bd00ff'
+                    },
+                    fontFamily: {
+                        'code': ['Source Code Pro', 'monospace'],
+                        'sans': ['Space Grotesk', 'sans-serif']
+                    },
+                    animation: {
+                        'blink': 'blink 1.2s step-end infinite',
+                        'fade-in': 'fadeIn 0.3s ease-in',
+                        'scanline': 'scanline 8s linear infinite'
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0 }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 }
+                        },
+                        scanline: {
+                            '0%': { top: '0%' },
+                            '100%': { top: '100%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        body {
+            background: radial-gradient(circle, #050510 0%, #030308 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .terminal-border {
+            border-left: 1px solid rgba(10, 255, 10, 0.2);
+        }
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(10, 255, 10, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 255, 10, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .scanline-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 0%, rgba(10, 255, 10, 0.03) 1px, transparent 1px);
+            background-size: 100% 4px;
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.3;
+        }
+        .hacker-link {
+            position: relative;
+        }
+        .hacker-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #0aff0a;
+            transition: width 0.3s ease;
+        }
+        .hacker-link:hover::after {
+            width: 100%;
+        }
+        .service-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: #0aff0a;
+            transition: height 0.4s ease;
+        }
+        .service-card:hover::before {
+            height: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 15, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: #121218;
+            border: 1px solid rgba(10, 255, 10, 0.2);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #0aff0a;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+        .feature-item::before {
+            content: '>';
+            color: #0aff0a;
+            margin-right: 10px;
+            font-family: 'Source Code Pro', monospace;
+        }
+        .tab-active {
+            border-bottom: 2px solid #0aff0a;
+            color: #0aff0a;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-300 bg-dark-bg min-h-screen">
+    <!-- Matrix background -->
+    <div class="matrix-bg"></div>
+    
+    <!-- Scanline overlay -->
+    <div class="scanline-overlay"></div>
+    
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal-content relative">
+            <span class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </span>
+            <div class="p-8">
+                <!-- Modal content will be injected here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center py-8 mb-6">
+            <div class="mb-6 md:mb-0">
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">
+                    <a href="#" class="hover:text-matrix transition duration-300">
+                        <span class="text-matrix font-code">CYBERLOG_</span>
+                    </a>
+                </h1>
+                <p class="text-gray-500 mt-1 font-code text-sm">
+                    >_ advanced security services
+                </p>
+            </div>
+            
+            <nav>
+                <ul class="flex space-x-6 font-code text-sm">
+                    <li><a href="#" class="hacker-link">SERVICES</a></li>
+                    <li><a href="#" class="hacker-link">ABOUT</a></li>
+                    <li><a href="#" class="hacker-link">RESEARCH</a></li>
+                    <li><a href="#" class="hacker-link">CONTACT</a></li>
+                    <li><a href="#" class="text-matrix flex items-center">
+                        <span class="mr-1">LOGIN</span>
+                        <i class="fas fa-terminal text-xs"></i>
+                    </a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Hero Section -->
+        <section class="mb-16 py-12 text-center">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-matrix font-code mb-4">SECURITY OPERATIONS //</div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-6 leading-tight">
+                    Advanced Cybersecurity Services
+                </h1>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    We provide cutting-edge security solutions to protect your digital assets from evolving threats. 
+                    Our services combine offensive security expertise with defensive strategies tailored to your organization's needs.
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <button class="px-6 py-3 bg-transparent border border-matrix text-matrix font-code hover:bg-matrix hover:text-black transition duration-300">
+                        REQUEST AUDIT
+                    </button>
+                    <button class="px-6 py-3 bg-gradient-to-r from-cyber-purple to-matrix text-black font-code hover:opacity-90 transition duration-300">
+                        CONTACT TEAM
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Services Grid -->
+        <section class="mb-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-terminal p-8 cursor-pointer" data-service="pentesting">
+                    <div class="text-matrix text-4xl mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Penetration Testing</h3>
+                    <p class="text-gray-500 mb-6">
+                        Simulated cyber attacks to identify vulnerabilities in your systems before malicious actors can exploit them.
+                    </p>
+                    <div class="text-matrix font-code text-sm flex items-center">
+                        <span>VIEW DETAILS</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-terminal p-8 cursor-pointer" data-service="threat-intel">
+                    <div class="text-cyber-blue text-4xl mb-6">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Threat Intelligence</h3>
+                    <p class="text-gray-500 mb-6">
+                        Proactive monitoring and analysis of emerging threats targeting your industry and infrastructure.
+                    </p>
+                    <div class="text-matrix font-code text-sm flex items-center">
+                        <span>VIEW DETAILS</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-terminal p-8 cursor-pointer" data-service="incident-response">
+                    <div class="text-cyber-purple text-4xl mb-6">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Incident Response</h3>
+                    <p class="text-gray-500 mb-6">
+                        24/7 emergency response to contain, investigate, and remediate security breaches.
+                    </p>
+                    <div class="text-matrix font-code text-sm flex items-center">
+                        <span>VIEW DETAILS</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-terminal p-8 cursor-pointer" data-service="secure-dev">
+                    <div class="text-matrix text-4xl mb-6">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Secure Development</h3>
+                    <p class="text-gray-500 mb-6">
+                        Integrating security into your SDLC to build robust applications from the ground up.
+                    </p>
+                    <div class="text-matrix font-code text-sm flex items-center">
+                        <span>VIEW DETAILS</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-terminal p-8 cursor-pointer" data-service="cloud-security">
+                    <div class="text-cyber-blue text-4xl mb-6">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Cloud Security</h3>
+                    <p class="text-gray-500 mb-6">
+                        Comprehensive security assessment and hardening for AWS, Azure, and GCP environments.
+                    </p>
+                    <div class="text-matrix font-code text-sm flex items-center">
+                        <span>VIEW DETAILS</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-terminal p-8 cursor-pointer" data-service="training">
+                    <div class="text-cyber-purple text-4xl mb-6">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Security Training</h3>
+                    <p class="text-gray-500 mb-6">
+                        Customized training programs to elevate your team's security awareness and skills.
+                    </p>
+                    <div class="text-matrix font-code text-sm flex items-center">
+                        <span>VIEW DETAILS</span>
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Process Section -->
+        <section class="mb-24 py-16 border-t border-gray-800">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-matrix font-code mb-2 text-center">OPERATIONAL PROCESS //</div>
+                <h2 class="text-2xl font-bold mb-12 text-center">Our Security Engagement Methodology</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full border-2 border-matrix flex items-center justify-center mx-auto mb-6">
+                            <span class="text-matrix text-2xl">1</span>
+                        </div>
+                        <h3 class="font-bold mb-3">Assessment</h3>
+                        <p class="text-gray-500 text-sm">
+                            Comprehensive analysis of your security posture and threat landscape.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full border-2 border-cyber-blue flex items-center justify-center mx-auto mb-6">
+                            <span class="text-cyber-blue text-2xl">2</span>
+                        </div>
+                        <h3 class="font-bold mb-3">Planning</h3>
+                        <p class="text-gray-500 text-sm">
+                            Developing tailored security strategies aligned with your business objectives.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full border-2 border-cyber-purple flex items-center justify-center mx-auto mb-6">
+                            <span class="text-cyber-purple text-2xl">3</span>
+                        </div>
+                        <h3 class="font-bold mb-3">Execution</h3>
+                        <p class="text-gray-500 text-sm">
+                            Implementing security measures with minimal disruption to operations.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full border-2 border-matrix flex items-center justify-center mx-auto mb-6">
+                            <span class="text-matrix text-2xl">4</span>
+                        </div>
+                        <h3 class="font-bold mb-3">Maintenance</h3>
+                        <p class="text-gray-500 text-sm">
+                            Continuous monitoring and improvement of your security defenses.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section class="mb-24">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-matrix font-code mb-2 text-center">CLIENT VERIFICATION //</div>
+                <h2 class="text-2xl font-bold mb-12 text-center">Trusted by Security Teams Worldwide</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-terminal p-8">
+                        <div class="text-cyan-400 text-3xl mb-4">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="text-gray-400 mb-6 italic">
+                            "Their penetration testing identified critical vulnerabilities that our internal team missed. The detailed remediation guidance helped us secure our infrastructure effectively."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-900 border border-matrix mr-4 flex items-center justify-center">
+                                <i class="fas fa-user text-matrix"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">CTO, FinTech Startup</div>
+                                <div class="text-gray-500 text-sm">Verified Client</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-terminal p-8">
+                        <div class="text-matrix text-3xl mb-4">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="text-gray-400 mb-6 italic">
+                            "The incident response team contained a sophisticated ransomware attack within 2 hours, preventing data exfiltration and minimizing downtime."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-900 border border-cyan-400 mr-4 flex items-center justify-center">
+                                <i class="fas fa-user text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">CISO, Healthcare Provider</div>
+                                <div class="text-gray-500 text-sm">Verified Client</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="mb-24 py-16 bg-gradient-to-r from-gray-900 to-black border border-gray-800">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6">Ready to Enhance Your Security Posture?</h2>
+                <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Schedule a confidential consultation with our security experts to assess your vulnerabilities and develop a tailored defense strategy.
+                </p>
+                <button class="px-8 py-4 bg-matrix text-black font-code hover:bg-opacity-90 transition duration-300 text-lg">
+                    REQUEST SECURITY ASSESSMENT
+                </button>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="py-12 text-center text-gray-600 text-sm border-t border-gray-800">
+            <div class="mb-6">
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-mastodon"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-keybase"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mb-2 font-code">
+                CYBERLOG SECURITY SERVICES v1.0 // ENCRYPTED CONNECTION: AES-256-GCM
+            </div>
+            <div>
+                &copy; 2023 CYBERLOG NETWORK. ALL RIGHTS RESERVED. NO TRACKING • NO ADS • NO COOKIES
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Service data
+        const services = {
+            pentesting: {
+                title: "Penetration Testing",
+                icon: "fa-shield-alt",
+                color: "text-matrix",
+                description: "Comprehensive simulated attacks to identify vulnerabilities in your infrastructure, applications, and security controls before malicious actors can exploit them.",
+                features: [
+                    "Black-box, white-box, and gray-box testing methodologies",
+                    "Web application, network, and cloud infrastructure testing",
+                    "Social engineering and physical security assessments",
+                    "Detailed vulnerability reports with risk ratings",
+                    "Remediation guidance and verification testing"
+                ],
+                process: [
+                    "Scope definition and rules of engagement",
+                    "Intelligence gathering and reconnaissance",
+                    "Vulnerability analysis and exploitation",
+                    "Post-exploitation and pivoting",
+                    "Reporting and remediation guidance"
+                ],
+                delivery: "14-30 days depending on scope",
+                level: "Advanced"
+            },
+            "threat-intel": {
+                title: "Threat Intelligence",
+                icon: "fa-brain",
+                color: "text-cyber-blue",
+                description: "Proactive monitoring and analysis of emerging threats targeting your industry, infrastructure, and digital assets.",
+                features: [
+                    "Dark web monitoring for stolen credentials and data leaks",
+                    "Threat actor profiling and tracking",
+                    "Vulnerability intelligence and zero-day alerts",
+                    "Custom threat feeds aligned with your tech stack",
+                    "Attack surface monitoring and digital risk protection"
+                ],
+                process: [
+                    "Requirements analysis and intelligence planning",
+                    "Data collection from open and proprietary sources",
+                    "Processing and analysis using AI and ML techniques",
+                    "Dissemination of actionable intelligence",
+                    "Collaborative defense planning"
+                ],
+                delivery: "Ongoing monitoring with weekly reports",
+                level: "Strategic"
+            },
+            "incident-response": {
+                title: "Incident Response",
+                icon: "fa-first-aid",
+                color: "text-cyber-purple",
+                description: "24/7 emergency response to contain, investigate, and remediate security breaches with minimal business disruption.",
+                features: [
+                    "Immediate incident containment and evidence preservation",
+                    "Forensic analysis and root cause determination",
+                    "Threat hunting and attacker eradication",
+                    "Data recovery and system restoration",
+                    "Post-incident review and improvement planning"
+                ],
+                process: [
+                    "Initial triage and severity assessment",
+                    "Containment and evidence collection",
+                    "Threat eradication and system recovery",
+                    "Post-incident analysis and reporting",
+                    "Security control enhancement"
+                ],
+                delivery: "Response within 2 hours of engagement",
+                level: "Critical"
+            },
+            "secure-dev": {
+                title: "Secure Development",
+                icon: "fa-lock",
+                color: "text-matrix",
+                description: "Integrating security into your SDLC to build robust applications from the ground up with security by design.",
+                features: [
+                    "Secure coding standards and guidelines",
+                    "SAST and DAST integration in CI/CD pipelines",
+                    "Architecture risk analysis and threat modeling",
+                    "Developer security training and workshops",
+                    "Compliance automation for PCI-DSS, HIPAA, GDPR"
+                ],
+                process: [
+                    "Requirements analysis and security objectives",
+                    "Architecture and design review",
+                    "Implementation guidance and code review",
+                    "Security testing automation",
+                    "Deployment security validation"
+                ],
+                delivery: "Ongoing engagement with sprint cycles",
+                level: "Integrated"
+            },
+            "cloud-security": {
+                title: "Cloud Security",
+                icon: "fa-cloud",
+                color: "text-cyber-blue",
+                description: "Comprehensive security assessment and hardening for AWS, Azure, and GCP environments.",
+                features: [
+                    "Cloud infrastructure configuration review",
+                    "Identity and access management audit",
+                    "Data protection and encryption assessment",
+                    "Container and serverless security",
+                    "Cloud-native application protection"
+                ],
+                process: [
+                    "Cloud architecture review",
+                    "Configuration and compliance assessment",
+                    "Penetration testing of cloud assets",
+                    "Security gap analysis and remediation plan",
+                    "Continuous monitoring implementation"
+                ],
+                delivery: "10-20 days depending on environment size",
+                level: "Comprehensive"
+            },
+            "training": {
+                title: "Security Training",
+                icon: "fa-graduation-cap",
+                color: "text-cyber-purple",
+                description: "Customized training programs to elevate your team's security awareness, skills, and defensive capabilities.",
+                features: [
+                    "Security awareness for all employees",
+                    "Secure coding workshops for developers",
+                    "SOC analyst training and threat hunting",
+                    "Red team/blue team exercises",
+                    "Cloud security and DevSecOps training"
+                ],
+                process: [
+                    "Training needs assessment",
+                    "Custom curriculum development",
+                    "Interactive training delivery",
+                    "Knowledge validation and testing",
+                    "Continuous learning resources"
+                ],
+                delivery: "Tailored to organizational needs",
+                level: "Transformative"
+            }
+        };
+        
+        // DOM Elements
+        const serviceModal = document.getElementById('serviceModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalContent = document.querySelector('.modal-content .p-8');
+        
+        // Service card click event
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const serviceKey = card.getAttribute('data-service');
+                const service = services[serviceKey];
+                
+                // Populate modal content
+                modalContent.innerHTML = `
+                    <div class="${service.color} text-4xl mb-6">
+                        <i class="fas ${service.icon}"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">${service.title}</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        ${service.description}
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4 text-matrix">Key Features</h3>
+                            <ul class="space-y-3">
+                                ${service.features.map(feature => `
+                                    <li class="feature-item flex items-start text-gray-400">
+                                        ${feature}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-4 text-cyber-blue">Engagement Details</h3>
+                            <div class="bg-gray-900 p-6">
+                                <div class="flex justify-between mb-4 pb-2 border-b border-gray-800">
+                                    <span>Service Level:</span>
+                                    <span class="font-bold ${service.color}">${service.level}</span>
+                                </div>
+                                <div class="flex justify-between mb-4 pb-2 border-b border-gray-800">
+                                    <span>Typical Delivery:</span>
+                                    <span class="font-bold">${service.delivery}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Reporting:</span>
+                                    <span class="font-bold">Detailed + Executive Summary</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mb-4 text-cyber-purple">Process Overview</h3>
+                    <div class="border-l-2 border-gray-800 pl-6 ml-3 space-y-6 mb-12">
+                        ${service.process.map((step, index) => `
+                            <div class="relative">
+                                <div class="absolute w-3 h-3 rounded-full ${index % 2 === 0 ? 'bg-matrix' : 'bg-cyber-blue'} -left-7 top-1 border-2 border-gray-900"></div>
+                                <div class="text-gray-400">${step}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="px-6 py-3 bg-transparent border border-matrix text-matrix font-code hover:bg-matrix hover:text-black transition duration-300">
+                            REQUEST SERVICE
+                        </button>
+                        <button class="px-6 py-3 bg-gradient-to-r from-cyber-purple to-matrix text-black font-code hover:opacity-90 transition duration-300">
+                            DOWNLOAD SERVICE PDF
+                        </button>
+                    </div>
+                `;
+                
+                // Show modal
+                serviceModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            serviceModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside content
+        serviceModal.addEventListener('click', (e) => {
+            if (e.target === serviceModal) {
+                serviceModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close modal with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && serviceModal.classList.contains('active')) {
+                serviceModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Add fade-in animation to elements on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.service-card, .text-center').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

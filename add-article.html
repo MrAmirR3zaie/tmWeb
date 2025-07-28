@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBMIT BLOG // CYBERLOG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'matrix': '#0aff0a',
+                        'dark-bg': '#0a0a0f',
+                        'terminal': '#121218',
+                        'cyber-blue': '#00ccff',
+                        'cyber-purple': '#bd00ff'
+                    },
+                    fontFamily: {
+                        'code': ['Source Code Pro', 'monospace'],
+                        'sans': ['Space Grotesk', 'sans-serif']
+                    },
+                    animation: {
+                        'blink': 'blink 1.2s step-end infinite',
+                        'fade-in': 'fadeIn 0.3s ease-in',
+                        'scanline': 'scanline 8s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0 }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 }
+                        },
+                        scanline: {
+                            '0%': { top: '0%' },
+                            '100%': { top: '100%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        body {
+            background: radial-gradient(circle, #050510 0%, #030308 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .terminal-border {
+            border-left: 1px solid rgba(10, 255, 10, 0.2);
+        }
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(10, 255, 10, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 255, 10, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .scanline-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 0%, rgba(10, 255, 10, 0.03) 1px, transparent 1px);
+            background-size: 100% 4px;
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.3;
+        }
+        .hacker-link {
+            position: relative;
+        }
+        .hacker-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #0aff0a;
+            transition: width 0.3s ease;
+        }
+        .hacker-link:hover::after {
+            width: 100%;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 2px #0aff0a;
+        }
+        .upload-area {
+            border: 2px dashed rgba(10, 255, 10, 0.3);
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #0aff0a;
+            background: rgba(10, 255, 10, 0.05);
+        }
+        .terminal-cursor {
+            animation: blink 1.2s step-end infinite;
+        }
+        .editor-toolbar button {
+            transition: all 0.2s ease;
+        }
+        .editor-toolbar button:hover {
+            background: rgba(10, 255, 10, 0.2);
+            color: #0aff0a;
+        }
+        .tag {
+            transition: all 0.3s ease;
+        }
+        .tag:hover {
+            background: #0aff0a;
+            color: #0a0a0f;
+        }
+        .glow {
+            box-shadow: 0 0 15px rgba(10, 255, 10, 0.2);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-300 bg-dark-bg min-h-screen">
+    <!-- Matrix background -->
+    <div class="matrix-bg"></div>
+    
+    <!-- Scanline overlay -->
+    <div class="scanline-overlay"></div>
+    
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center py-8 mb-6">
+            <div class="mb-6 md:mb-0">
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">
+                    <a href="#" class="hover:text-matrix transition duration-300">
+                        <span class="text-matrix font-code">CYBERLOG_</span>
+                    </a>
+                </h1>
+                <p class="text-gray-500 mt-1 font-code text-sm">
+                    >_ submit security research
+                </p>
+            </div>
+            
+            <nav>
+                <ul class="flex space-x-6 font-code text-sm">
+                    <li><a href="#" class="hacker-link">BLOG</a></li>
+                    <li><a href="#" class="hacker-link">ABOUT</a></li>
+                    <li><a href="#" class="hacker-link active-tab">SUBMIT</a></li>
+                    <li><a href="#" class="hacker-link">CONTACT</a></li>
+                    <li><a href="#" class="text-matrix flex items-center">
+                        <span class="mr-1">LOGIN</span>
+                        <i class="fas fa-terminal text-xs"></i>
+                    </a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Page Title -->
+        <div class="text-center mb-16 py-8 border-b border-gray-800">
+            <h1 class="text-3xl md:text-4xl font-bold mb-6">
+                <span class="text-matrix">SUBMIT RESEARCH REPORT</span>
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Share your security research, vulnerability discoveries, or technical analysis with our community. All submissions are encrypted and reviewed by our security team.
+            </p>
+        </div>
+        
+        <!-- Submission Form -->
+        <form class="space-y-12 mb-24">
+            <!-- Author Info -->
+            <div class="bg-terminal p-8">
+                <h2 class="text-2xl font-bold mb-6 text-cyber-blue">
+                    <span class="mr-2">//</span> RESEARCHER PROFILE
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-2 font-code">DISPLAY NAME</label>
+                        <input type="text" class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none" placeholder="Your public alias">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-2 font-code">ENCRYPTED EMAIL</label>
+                        <input type="email" class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none" placeholder="For secure communication">
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-400 text-sm mb-2 font-code">PGP KEY ID (OPTIONAL)</label>
+                    <input type="text" class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none" placeholder="If you prefer PGP encrypted responses">
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" id="anon" class="mr-3">
+                    <label for="anon" class="text-gray-400 text-sm">Submit anonymously</label>
+                </div>
+            </div>
+            
+            <!-- Blog Content -->
+            <div class="bg-terminal p-8">
+                <h2 class="text-2xl font-bold mb-6 text-matrix">
+                    <span class="mr-2">//</span> RESEARCH CONTENT
+                </h2>
+                
+                <div class="mb-8">
+                    <label class="block text-gray-400 text-sm mb-2 font-code">REPORT TITLE</label>
+                    <input type="text" class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none" placeholder="Critical vulnerability in...">
+                </div>
+                
+                <div class="mb-8">
+                    <label class="block text-gray-400 text-sm mb-2 font-code">CATEGORY</label>
+                    <select class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none">
+                        <option value="">Select category</option>
+                        <option value="vulnerability">Vulnerability Research</option>
+                        <option value="malware">Malware Analysis</option>
+                        <option value="pentesting">Penetration Testing</option>
+                        <option value="forensics">Digital Forensics</option>
+                        <option value="cryptography">Cryptography</option>
+                        <option value="privacy">Privacy & Anonymity</option>
+                        <option value="tutorial">Technical Tutorial</option>
+                    </select>
+                </div>
+                
+                <div class="mb-8">
+                    <label class="block text-gray-400 text-sm mb-2 font-code">TAGS</label>
+                    <input type="text" class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none" placeholder="comma, separated, tags">
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <span class="tag px-3 py-1 bg-gray-900 border border-gray-700 text-xs font-code">WEB_SECURITY</span>
+                        <span class="tag px-3 py-1 bg-gray-900 border border-gray-700 text-xs font-code">CRYPTOGRAPHY</span>
+                        <span class="tag px-3 py-1 bg-gray-900 border border-gray-700 text-xs font-code">ZERO_DAY</span>
+                        <span class="tag px-3 py-1 bg-gray-900 border border-gray-700 text-xs font-code">PENTESTING</span>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <label class="block text-gray-400 text-sm mb-2 font-code">CONTENT</label>
+                    <div class="editor-toolbar bg-gray-900 border border-gray-700 border-b-0 p-2 flex flex-wrap gap-2">
+                        <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-matrix">
+                            <i class="fas fa-bold"></i>
+                        </button>
+                        <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-matrix">
+                            <i class="fas fa-italic"></i>
+                        </button>
+                        <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-matrix">
+                            <i class="fas fa-link"></i>
+                        </button>
+                        <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-matrix">
+                            <i class="fas fa-code"></i>
+                        </button>
+                        <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-matrix">
+                            <i class="fas fa-list-ul"></i>
+                        </button>
+                        <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-matrix">
+                            <i class="fas fa-list-ol"></i>
+                        </button>
+                        <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-matrix">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-matrix">
+                            <i class="fas fa-lock"></i>
+                        </button>
+                    </div>
+                    <textarea class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 h-64 font-code text-sm focus:outline-none" placeholder="Write your research content in Markdown format..."></textarea>
+                </div>
+                
+                <div class="mb-8">
+                    <label class="block text-gray-400 text-sm mb-2 font-code">EXECUTIVE SUMMARY</label>
+                    <textarea class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 h-32 font-code text-sm focus:outline-none" placeholder="Brief summary of your findings (max 200 characters)"></textarea>
+                </div>
+            </div>
+            
+            <!-- File Upload -->
+            <div class="bg-terminal p-8">
+                <h2 class="text-2xl font-bold mb-6 text-cyber-purple">
+                    <span class="mr-2">//</span> RESEARCH MATERIALS
+                </h2>
+                
+                <div class="upload-area p-8 text-center mb-8 cursor-pointer">
+                    <div class="text-matrix text-4xl mb-4">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Upload Research Files</h3>
+                    <p class="text-gray-500 mb-4">Drag & drop files here or click to browse</p>
+                    <div class="text-gray-400 text-sm font-code">
+                        MAX FILE SIZE: 50MB | ENCRYPTED UPLOAD
+                    </div>
+                    <input type="file" class="hidden" id="fileUpload" multiple>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-400 text-sm mb-2 font-code">FILE DESCRIPTION</label>
+                    <input type="text" class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none" placeholder="Briefly describe your uploaded files">
+                </div>
+                
+                <div class="bg-gray-900 p-4 mb-6">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-gray-800">
+                        <div class="flex items-center">
+                            <i class="fas fa-file-code text-matrix mr-2"></i>
+                            <span>proof-of-concept.js</span>
+                        </div>
+                        <div class="text-gray-500 text-sm">1.2MB</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-file-image text-cyber-blue mr-2"></i>
+                            <span>vulnerability-screenshot.png</span>
+                        </div>
+                        <div class="text-gray-500 text-sm">850KB</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Disclosure Options -->
+            <div class="bg-terminal p-8">
+                <h2 class="text-2xl font-bold mb-6 text-matrix">
+                    <span class="mr-2">//</span> DISCLOSURE SETTINGS
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-2 font-code">DISCLOSURE TIMELINE</label>
+                        <select class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none">
+                            <option value="immediate">Immediate Public Disclosure</option>
+                            <option value="vendor" selected>Vendor Notification First</option>
+                            <option value="embargo">Embargo Until Patch Release</option>
+                            <option value="private">Private Disclosure Only</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-2 font-code">VENDOR CONTACT INFO</label>
+                        <input type="text" class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none" placeholder="Vendor security contact (if applicable)">
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <label class="block text-gray-400 text-sm mb-2 font-code">RESEARCH LICENSE</label>
+                    <select class="form-input w-full bg-gray-900 border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none">
+                        <option value="cc-by">Creative Commons Attribution</option>
+                        <option value="cc-by-sa">Creative Commons ShareAlike</option>
+                        <option value="mit" selected>MIT License</option>
+                        <option value="apache">Apache License 2.0</option>
+                        <option value="gpl">GPLv3</option>
+                        <option value="none">All Rights Reserved</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-start">
+                    <input type="checkbox" id="agree" class="mr-3 mt-1">
+                    <label for="agree" class="text-gray-400 text-sm">
+                        I confirm that this research is my original work and does not violate any laws or third-party rights. I understand that all submissions are encrypted and reviewed by the security team before publication.
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="text-center">
+                <button class="px-12 py-4 bg-gradient-to-r from-cyber-purple to-matrix text-black font-code hover:opacity-90 transition duration-300 text-lg glow">
+                    <i class="fas fa-paper-plane mr-2"></i>SUBMIT RESEARCH REPORT
+                </button>
+                <p class="text-gray-500 mt-4 text-sm">
+                    All submissions are end-to-end encrypted • PGP encryption recommended for sensitive material
+                </p>
+            </div>
+        </form>
+        
+        <!-- Footer -->
+        <footer class="py-12 text-center text-gray-600 text-sm border-t border-gray-800">
+            <div class="mb-6">
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-mastodon"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-keybase"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mb-2 font-code">
+                CYBERLOG RESEARCH SUBMISSION v1.3 // ENCRYPTED CONNECTION: AES-256-GCM
+            </div>
+            <div>
+                &copy; 2023 CYBERLOG NETWORK. ALL RIGHTS RESERVED. NO TRACKING • NO ADS • NO COOKIES
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // File upload interaction
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.querySelector('.upload-area');
+            const fileInput = document.getElementById('fileUpload');
+            
+            // Click on upload area triggers file input
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            // Drag and drop functionality
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                uploadArea.classList.add('dragover');
+            }
+            
+            function unhighlight() {
+                uploadArea.classList.remove('dragover');
+            }
+            
+            // Handle file drop
+            uploadArea.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            }
+            
+            // Handle file selection
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+            
+            function handleFiles(files) {
+                if (files.length > 0) {
+                    uploadArea.innerHTML = `
+                        <div class="text-matrix text-3xl mb-3">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1">${files.length} Files Selected</h3>
+                        <p class="text-gray-400 text-sm">Encrypting and uploading files...</p>
+                    `;
+                    
+                    // Simulate encryption and upload
+                    setTimeout(() => {
+                        uploadArea.innerHTML = `
+                            <div class="text-matrix text-3xl mb-3">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-1">Files Secured</h3>
+                            <p class="text-gray-400 text-sm">All files encrypted and uploaded successfully</p>
+                        `;
+                    }, 2000);
+                }
+            }
+            
+            // Add active class to current page in nav
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('nav a').forEach(link => {
+                if (link.textContent === 'SUBMIT') {
+                    link.classList.add('active-tab');
+                }
+            });
+            
+            // Form submission simulation
+            const submitBtn = document.querySelector('form button');
+            submitBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Show sending animation
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i>ENCRYPTING & SUBMITTING';
+                submitBtn.classList.add('opacity-90');
+                
+                // Simulate encryption and submission
+                setTimeout(() => {
+                    submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>RESEARCH SUBMITTED';
+                    submitBtn.classList.remove('bg-gradient-to-r', 'from-cyber-purple', 'to-matrix');
+                    submitBtn.classList.add('bg-matrix');
+                    
+                    // Show success message
+                    const successMsg = document.createElement('div');
+                    successMsg.className = 'fixed top-4 right-4 bg-terminal border border-matrix p-4 font-code text-matrix max-w-md';
+                    successMsg.innerHTML = `
+                        <div class="flex items-start">
+                            <i class="fas fa-shield-alt text-xl mr-3"></i>
+                            <div>
+                                <h3 class="font-bold mb-1">Submission Successful</h3>
+                                <p>Your research has been encrypted and submitted for review. Our security team will contact you via encrypted email.</p>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(successMsg);
+                    
+                    // Remove message after delay
+                    setTimeout(() => {
+                        successMsg.remove();
+                    }, 5000);
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

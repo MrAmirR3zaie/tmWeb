@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERLOG // Minimal Hacking Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'matrix': '#0aff0a',
+                        'dark-bg': '#0a0a0f',
+                        'terminal': '#121218',
+                        'cyber-blue': '#00ccff'
+                    },
+                    fontFamily: {
+                        'code': ['Source Code Pro', 'monospace'],
+                        'sans': ['Space Grotesk', 'sans-serif']
+                    },
+                    animation: {
+                        'blink': 'blink 1.2s step-end infinite',
+                        'fade-in': 'fadeIn 0.5s ease-in'
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0 }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        body {
+            background: radial-gradient(circle, #050510 0%, #030308 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .terminal-border {
+            border-left: 1px solid rgba(10, 255, 10, 0.2);
+        }
+        .post-card {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: #0aff0a;
+            transition: height 0.4s ease;
+        }
+        .post-card:hover::before {
+            height: 100%;
+        }
+        .post-card:hover {
+            transform: translateX(5px);
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: 1px solid #0aff0a;
+            white-space: nowrap;
+            animation: 
+                typing 3s steps(40, end),
+                blink .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(10, 255, 10, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 255, 10, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .tag {
+            transition: all 0.3s ease;
+        }
+        .tag:hover {
+            background: #0aff0a;
+            color: #0a0a0f;
+        }
+        .active-tab {
+            position: relative;
+        }
+        .active-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #0aff0a;
+            animation: fadeIn 0.4s ease;
+        }
+        .hacker-link {
+            position: relative;
+        }
+        .hacker-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #0aff0a;
+            transition: width 0.3s ease;
+        }
+        .hacker-link:hover::after {
+            width: 100%;
+        }
+        .search-box:focus {
+            box-shadow: 0 0 0 2px #0aff0a;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-300 bg-dark-bg min-h-screen">
+    <!-- Matrix background -->
+    <div class="matrix-bg"></div>
+    
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center py-8 mb-6">
+            <div class="mb-6 md:mb-0">
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">
+                    <span class="text-matrix font-code">CYBERLOG_</span>
+                </h1>
+                <p class="text-gray-500 mt-1 font-code text-sm">
+                    >_ minimal hacking & security blog
+                </p>
+            </div>
+            
+            <nav>
+                <ul class="flex space-x-6 font-code text-sm">
+                    <li><a href="#" class="hacker-link active-tab">BLOG</a></li>
+                    <li><a href="#" class="hacker-link">ABOUT</a></li>
+                    <li><a href="#" class="hacker-link">ARCHIVE</a></li>
+                    <li><a href="#" class="hacker-link">SECURITY</a></li>
+                    <li><a href="#" class="text-matrix flex items-center">
+                        <span class="mr-1">LOGIN</span>
+                        <i class="fas fa-terminal text-xs"></i>
+                    </a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Hero Section -->
+        <section class="mb-16 py-12 border-b border-gray-800">
+            <div class="max-w-3xl">
+                <div class="text-matrix font-code mb-4">LATEST ENTRY //</div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight">
+                    Zero-Day Vulnerabilities in Modern Web Frameworks
+                </h2>
+                <div class="flex items-center text-gray-500 text-sm mb-8">
+                    <div class="flex items-center mr-6">
+                        <i class="fas fa-user-secret text-matrix mr-2"></i>
+                        <span>ANONYMOUS</span>
+                    </div>
+                    <div class="flex items-center mr-6">
+                        <i class="fas fa-calendar text-matrix mr-2"></i>
+                        <span>2023-10-24</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-clock text-matrix mr-2"></i>
+                        <span>8 MIN READ</span>
+                    </div>
+                </div>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    Exploring critical vulnerabilities discovered in popular JavaScript frameworks and mitigation strategies for enterprise applications. This analysis covers attack vectors, exploit examples, and defense mechanisms to protect your infrastructure.
+                </p>
+                <a href="#" class="inline-flex items-center font-code text-matrix group">
+                    <span class="mr-2">READ FULL REPORT</span>
+                    <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+        </section>
+        
+        <!-- Main Content -->
+        <div class="flex flex-col lg:flex-row gap-12">
+            <!-- Blog Posts -->
+            <main class="lg:w-2/3">
+                <!-- Featured Post -->
+                <article class="terminal-border pl-6 mb-16">
+                    <div class="text-matrix font-code text-sm mb-4">FEATURED // SECURITY</div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <a href="#" class="hover:text-matrix transition duration-300">Advanced Penetration Testing Techniques</a>
+                    </h3>
+                    <p class="text-gray-500 mb-6">
+                        A deep dive into modern pentesting methodologies used by security professionals to identify system vulnerabilities before attackers do. This guide covers both automated and manual approaches...
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">PENTESTING</span>
+                        <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">CYBERSECURITY</span>
+                        <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">RED TEAM</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <div class="flex items-center mr-6">
+                            <i class="fas fa-eye text-matrix mr-2"></i>
+                            <span>2.4K VIEWS</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-comment text-matrix mr-2"></i>
+                            <span>18 COMMENTS</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Posts List -->
+                <div class="space-y-16">
+                    <!-- Post 1 -->
+                    <article class="post-card terminal-border pl-6">
+                        <div class="text-cyber-blue font-code text-sm mb-4">NEW // BLOCKCHAIN</div>
+                        <h3 class="text-xl font-bold mb-3">
+                            <a href="#" class="hover:text-cyber-blue transition duration-300">Smart Contract Security Auditing</a>
+                        </h3>
+                        <p class="text-gray-500 mb-4">
+                            How to audit Ethereum smart contracts for vulnerabilities and prevent costly exploits. Real-world case studies from recent DeFi hacks and how they could have been prevented.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">ETHEREUM</span>
+                                <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">SOLIDITY</span>
+                            </div>
+                            <div class="text-gray-600 text-sm font-code">OCT 19</div>
+                        </div>
+                    </article>
+                    
+                    <!-- Post 2 -->
+                    <article class="post-card terminal-border pl-6">
+                        <div class="text-matrix font-code text-sm mb-4">TUTORIAL // NETWORKING</div>
+                        <h3 class="text-xl font-bold mb-3">
+                            <a href="#" class="hover:text-matrix transition duration-300">Building a Secure Home Lab Environment</a>
+                        </h3>
+                        <p class="text-gray-500 mb-4">
+                            Step-by-step guide to creating an isolated hacking lab for security research. Hardware recommendations, virtualization setup, and network segmentation techniques.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">HOMELAB</span>
+                                <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">VIRTUALIZATION</span>
+                            </div>
+                            <div class="text-gray-600 text-sm font-code">OCT 12</div>
+                        </div>
+                    </article>
+                    
+                    <!-- Post 3 -->
+                    <article class="post-card terminal-border pl-6">
+                        <div class="text-cyber-blue font-code text-sm mb-4">ANALYSIS // MALWARE</div>
+                        <h3 class="text-xl font-bold mb-3">
+                            <a href="#" class="hover:text-cyber-blue transition duration-300">Ransomware Evolution: 2023 Trends</a>
+                        </h3>
+                        <p class="text-gray-500 mb-4">
+                            Examining the latest ransomware techniques, including double extortion, supply chain attacks, and AI-assisted targeting. Defense strategies for enterprise environments.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">MALWARE</span>
+                                <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">THREAT ANALYSIS</span>
+                            </div>
+                            <div class="text-gray-600 text-sm font-code">OCT 5</div>
+                        </div>
+                    </article>
+                    
+                    <!-- Post 4 -->
+                    <article class="post-card terminal-border pl-6">
+                        <div class="text-matrix font-code text-sm mb-4">GUIDE // PRIVACY</div>
+                        <h3 class="text-xl font-bold mb-3">
+                            <a href="#" class="hover:text-matrix transition duration-300">Advanced OpSec for Security Researchers</a>
+                        </h3>
+                        <p class="text-gray-500 mb-4">
+                            Operational security measures to protect your identity and research when investigating threat actors. Tools, techniques, and best practices for maintaining anonymity.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">OPSEC</span>
+                                <span class="tag px-3 py-1 bg-terminal border border-gray-700 text-xs font-code">PRIVACY</span>
+                            </div>
+                            <div class="text-gray-600 text-sm font-code">SEP 28</div>
+                        </div>
+                    </article>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="flex justify-between items-center mt-16 pt-8 border-t border-gray-800">
+                    <a href="#" class="font-code text-sm text-gray-500 hover:text-matrix transition duration-300 flex items-center">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        PREVIOUS
+                    </a>
+                    <div class="flex space-x-2">
+                        <a href="#" class="w-8 h-8 flex items-center justify-center font-code text-sm bg-terminal border border-gray-700 hover:border-matrix">1</a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center font-code text-sm bg-terminal border border-matrix text-matrix">2</a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center font-code text-sm bg-terminal border border-gray-700 hover:border-matrix">3</a>
+                        <span class="flex items-center px-2">...</span>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center font-code text-sm bg-terminal border border-gray-700 hover:border-matrix">8</a>
+                    </div>
+                    <a href="#" class="font-code text-sm text-gray-500 hover:text-matrix transition duration-300 flex items-center">
+                        NEXT
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </main>
+            
+            <!-- Sidebar -->
+            <aside class="lg:w-1/3">
+                <!-- Search -->
+                <div class="mb-12">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            placeholder="SEARCH BLOG..." 
+                            class="search-box w-full bg-terminal border border-gray-700 py-3 px-4 pl-10 font-code text-sm focus:outline-none focus:border-matrix transition duration-300"
+                        >
+                        <i class="fas fa-search absolute left-3 top-3.5 text-gray-500 text-sm"></i>
+                    </div>
+                </div>
+                
+                <!-- About -->
+                <div class="bg-terminal p-6 mb-12">
+                    <h3 class="font-bold mb-4 text-lg flex items-center">
+                        <span class="text-matrix mr-2">//</span> ABOUT CYBERLOG
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-4">
+                        A minimal blog focused on cybersecurity, ethical hacking, and digital privacy. Written by security professionals for developers, sysadmins, and security enthusiasts.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 flex items-center justify-center border border-gray-700 text-gray-500 hover:border-matrix hover:text-matrix">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center border border-gray-700 text-gray-500 hover:border-matrix hover:text-matrix">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center border border-gray-700 text-gray-500 hover:border-matrix hover:text-matrix">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center border border-gray-700 text-gray-500 hover:border-matrix hover:text-matrix">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Categories -->
+                <div class="bg-terminal p-6 mb-12">
+                    <h3 class="font-bold mb-4 text-lg flex items-center">
+                        <span class="text-matrix mr-2">//</span> CATEGORIES
+                    </h3>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="flex justify-between text-gray-500 hover:text-matrix transition duration-300 group">
+                                <span>SECURITY RESEARCH</span>
+                                <span class="bg-gray-800 group-hover:bg-matrix group-hover:text-black px-2 text-xs">14</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex justify-between text-gray-500 hover:text-matrix transition duration-300 group">
+                                <span>PENETRATION TESTING</span>
+                                <span class="bg-gray-800 group-hover:bg-matrix group-hover:text-black px-2 text-xs">9</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex justify-between text-gray-500 hover:text-matrix transition duration-300 group">
+                                <span>NETWORK SECURITY</span>
+                                <span class="bg-gray-800 group-hover:bg-matrix group-hover:text-black px-2 text-xs">12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex justify-between text-gray-500 hover:text-matrix transition duration-300 group">
+                                <span>CRYPTOGRAPHY</span>
+                                <span class="bg-gray-800 group-hover:bg-matrix group-hover:text-black px-2 text-xs">7</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex justify-between text-gray-500 hover:text-matrix transition duration-300 group">
+                                <span>PRIVACY TOOLS</span>
+                                <span class="bg-gray-800 group-hover:bg-matrix group-hover:text-black px-2 text-xs">11</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex justify-between text-gray-500 hover:text-matrix transition duration-300 group">
+                                <span>FORENSICS</span>
+                                <span class="bg-gray-800 group-hover:bg-matrix group-hover:text-black px-2 text-xs">5</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Popular Posts -->
+                <div class="bg-terminal p-6">
+                    <h3 class="font-bold mb-4 text-lg flex items-center">
+                        <span class="text-matrix mr-2">//</span> POPULAR POSTS
+                    </h3>
+                    <div class="space-y-4">
+                        <a href="#" class="flex group">
+                            <div class="w-16 h-16 bg-gray-800 mr-4 flex-shrink-0"></div>
+                            <div>
+                                <h4 class="font-medium mb-1 group-hover:text-matrix transition duration-300">Reverse Engineering Malware</h4>
+                                <div class="text-gray-500 text-sm">SEP 15</div>
+                            </div>
+                        </a>
+                        <a href="#" class="flex group">
+                            <div class="w-16 h-16 bg-gray-800 mr-4 flex-shrink-0"></div>
+                            <div>
+                                <h4 class="font-medium mb-1 group-hover:text-matrix transition duration-300">Securing API Endpoints</h4>
+                                <div class="text-gray-500 text-sm">AUG 29</div>
+                            </div>
+                        </a>
+                        <a href="#" class="flex group">
+                            <div class="w-16 h-16 bg-gray-800 mr-4 flex-shrink-0"></div>
+                            <div>
+                                <h4 class="font-medium mb-1 group-hover:text-matrix transition duration-300">Linux Hardening Guide</h4>
+                                <div class="text-gray-500 text-sm">AUG 12</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+        
+        <!-- Newsletter -->
+        <div class="mt-24 mb-16 pt-16 border-t border-gray-800">
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="text-matrix font-code text-sm mb-4">SECURE NEWSLETTER</div>
+                <h3 class="text-2xl font-bold mb-6">Subscribe to Threat Intelligence Updates</h3>
+                <p class="text-gray-500 mb-8 max-w-lg mx-auto">
+                    Receive encrypted security briefings, vulnerability alerts, and exclusive research directly to your secure inbox.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <input 
+                        type="email" 
+                        placeholder="ENTER ENCRYPTED EMAIL" 
+                        class="flex-grow max-w-md bg-terminal border border-gray-700 py-3 px-4 font-code text-sm focus:outline-none focus:border-matrix"
+                    >
+                    <button class="px-6 py-3 bg-matrix text-black font-code hover:bg-opacity-90 transition duration-300">
+                        SUBSCRIBE
+                    </button>
+                </div>
+                <p class="text-gray-600 text-xs mt-4 font-code">
+                    <i class="fas fa-lock mr-1"></i> End-to-end encrypted • Zero tracking • GDPR compliant
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="py-12 text-center text-gray-600 text-sm border-t border-gray-800">
+            <div class="mb-6">
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-mastodon"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-keybase"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mb-2 font-code">
+                CYBERLOG v1.0.3 // ENCRYPTED CONNECTION: AES-256-GCM
+            </div>
+            <div>
+                &copy; 2023 CYBERLOG NETWORK. ALL RIGHTS RESERVED. NO TRACKING • NO ADS • NO COOKIES
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Add fade-in animation to elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.post-card, .terminal-border').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Simulate terminal input in search box
+        const searchBox = document.querySelector('.search-box');
+        const searchPlaceholders = [
+            "SEARCH BLOG...",
+            "FIND ARTICLES...",
+            "SEARCH THREAT REPORTS...",
+            "QUERY DATABASE..."
+        ];
+        
+        let currentIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typeSearchPlaceholder() {
+            const currentText = searchPlaceholders[currentIndex];
+            
+            if (isDeleting) {
+                searchBox.placeholder = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                searchBox.placeholder = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                setTimeout(() => isDeleting = true, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                currentIndex = (currentIndex + 1) % searchPlaceholders.length;
+            }
+            
+            setTimeout(typeSearchPlaceholder, isDeleting ? 50 : 100);
+        }
+        
+        // Start the typing effect
+        setTimeout(typeSearchPlaceholder, 1000);
+    </script>
+</body>
+</html>

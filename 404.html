@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 // Page Not Found - CYBERLOG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'matrix': '#0aff0a',
+                        'dark-bg': '#0a0a0f',
+                        'terminal': '#121218',
+                        'cyber-blue': '#00ccff',
+                        'cyber-purple': '#bd00ff'
+                    },
+                    fontFamily: {
+                        'code': ['Source Code Pro', 'monospace'],
+                        'sans': ['Space Grotesk', 'sans-serif']
+                    },
+                    animation: {
+                        'blink': 'blink 1.2s step-end infinite',
+                        'fade-in': 'fadeIn 0.5s ease-in',
+                        'glitch': 'glitch 2s infinite',
+                        'scan': 'scan 4s linear infinite',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0 }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 }
+                        },
+                        glitch: {
+                            '0%': { transform: 'translate(0)' },
+                            '20%': { transform: 'translate(-5px, 5px)' },
+                            '40%': { transform: 'translate(-5px, -5px)' },
+                            '60%': { transform: 'translate(5px, 5px)' },
+                            '80%': { transform: 'translate(5px, -5px)' },
+                            '100%': { transform: 'translate(0)' }
+                        },
+                        scan: {
+                            '0%': { top: '0%' },
+                            '100%': { top: '100%' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        body {
+            background: radial-gradient(circle, #050510 0%, #030308 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(10, 255, 10, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 255, 10, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .glitch-effect {
+            position: relative;
+        }
+        .glitch-effect::before,
+        .glitch-effect::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch-effect::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch 3s infinite linear alternate-reverse;
+        }
+        .glitch-effect::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch 2s infinite linear alternate-reverse;
+        }
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to bottom, 
+                rgba(10, 255, 10, 0) 0%,
+                rgba(10, 255, 10, 0.2) 10%,
+                rgba(10, 255, 10, 0.1) 50%,
+                rgba(10, 255, 10, 0.2) 90%,
+                rgba(10, 255, 10, 0) 100%);
+            animation: scan 4s linear infinite;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .terminal-border {
+            border: 1px solid rgba(10, 255, 10, 0.2);
+        }
+        .cyber-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #0aff0a, #00ccff, #bd00ff);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        .cyber-card:hover::before {
+            transform: translateX(0);
+        }
+        .hacker-link {
+            position: relative;
+        }
+        .hacker-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #0aff0a;
+            transition: width 0.3s ease;
+        }
+        .hacker-link:hover::after {
+            width: 100%;
+        }
+        .hex-pattern {
+            background: 
+                radial-gradient(circle at center, rgba(10, 255, 10, 0.03) 0%, transparent 70%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 19px,
+                    rgba(10, 255, 10, 0.02) 19px,
+                    rgba(10, 255, 10, 0.02) 20px
+                );
+        }
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .binary-digit {
+            position: absolute;
+            color: rgba(10, 255, 10, 0.3);
+            font-family: 'Source Code Pro', monospace;
+            font-size: 18px;
+            animation: float linear infinite;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-300 bg-dark-bg min-h-screen flex items-center justify-center">
+    <!-- Matrix background -->
+    <div class="matrix-bg"></div>
+    
+    <!-- Binary rain effect -->
+    <div class="binary-rain" id="binaryRain"></div>
+    
+    <!-- Scanline effect -->
+    <div class="scanline"></div>
+    
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="text-center mb-12">
+            <h1 class="text-6xl md:text-9xl font-bold mb-4">
+                <span class="glitch-effect text-matrix" data-text="404">404</span>
+            </h1>
+            <div class="text-2xl md:text-3xl font-code text-matrix mb-6">
+                >_ ERROR: PAGE NOT FOUND
+            </div>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                The requested resource has been moved, deleted, or never existed. 
+                Return to the mainframe or face digital oblivion.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <a href="#" class="px-8 py-4 bg-matrix text-black font-code hover:bg-opacity-90 transition duration-300 font-bold text-lg">
+                    <i class="fas fa-home mr-2"></i> RETURN TO HOMEPAGE
+                </a>
+                <a href="#" class="px-8 py-4 bg-transparent border border-matrix text-matrix font-code hover:bg-matrix hover:text-black transition duration-300 text-lg">
+                    <i class="fas fa-archive mr-2"></i> BLOG ARCHIVE
+                </a>
+            </div>
+        </div>
+        
+        <!-- Error Details -->
+        <div class="bg-terminal p-8 mb-12 terminal-border relative">
+            <div class="absolute top-4 right-4">
+                <span class="px-3 py-1 bg-red-900 text-red-300 text-xs font-code">ERROR 404</span>
+            </div>
+            
+            <h3 class="text-xl font-bold mb-6 flex items-center">
+                <span class="text-matrix mr-2">//</span> DIAGNOSTIC REPORT
+            </h3>
+            
+            <div class="font-code text-sm mb-6">
+                <div class="flex mb-3">
+                    <span class="w-40 text-gray-500">STATUS:</span>
+                    <span class="text-red-400">RESOURCE NOT FOUND</span>
+                </div>
+                <div class="flex mb-3">
+                    <span class="w-40 text-gray-500">REQUESTED URL:</span>
+                    <span class="text-cyber-blue">/illegal-access/restricted-section</span>
+                </div>
+                <div class="flex mb-3">
+                    <span class="w-40 text-gray-500">TIMESTAMP:</span>
+                    <span>2023-11-05T14:23:17Z</span>
+                </div>
+                <div class="flex mb-3">
+                    <span class="w-40 text-gray-500">SERVER IP:</span>
+                    <span>192.168.10.254</span>
+                </div>
+                <div class="flex mb-3">
+                    <span class="w-40 text-gray-500">SECURITY STATUS:</span>
+                    <span class="text-matrix">ENCRYPTED CONNECTION</span>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-700">
+                <h4 class="font-bold mb-4 flex items-center">
+                    <span class="text-cyber-blue mr-2">//</span> POSSIBLE CAUSES
+                </h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li class="flex items-start">
+                        <span class="text-matrix mr-2">></span>
+                        <span>Outdated or broken hyperlink reference</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-matrix mr-2">></span>
+                        <span>Resource has been permanently removed</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-matrix mr-2">></span>
+                        <span>Typographical error in the URL</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-matrix mr-2">></span>
+                        <span>Access to restricted area denied</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Recovery Options -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="cyber-card bg-terminal p-6 terminal-border">
+                <div class="text-cyber-blue text-3xl mb-4">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Search the Blog</h3>
+                <p class="text-gray-500 text-sm mb-4">
+                    Use our encrypted search to find the content you were looking for
+                </p>
+                <a href="#" class="font-code text-sm text-cyber-blue flex items-center">
+                    <span class="mr-2">ACCESS SEARCH</span>
+                    <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+            
+            <div class="cyber-card bg-terminal p-6 terminal-border">
+                <div class="text-matrix text-3xl mb-4">
+                    <i class="fas fa-archive"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Explore Archive</h3>
+                <p class="text-gray-500 text-sm mb-4">
+                    Browse our complete archive of security articles and research
+                </p>
+                <a href="#" class="font-code text-sm text-matrix flex items-center">
+                    <span class="mr-2">VIEW ARCHIVE</span>
+                    <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+            
+            <div class="cyber-card bg-terminal p-6 terminal-border">
+                <div class="text-cyber-purple text-3xl mb-4">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Report Issue</h3>
+                <p class="text-gray-500 text-sm mb-4">
+                    Found a broken link? Help us fix it by reporting the issue
+                </p>
+                <a href="#" class="font-code text-sm text-cyber-purple flex items-center">
+                    <span class="mr-2">REPORT PROBLEM</span>
+                    <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- System Status -->
+        <div class="bg-terminal p-6 terminal-border hex-pattern">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold flex items-center">
+                    <span class="text-matrix mr-2">//</span> SYSTEM STATUS
+                </h3>
+                <div class="flex items-center">
+                    <div class="w-3 h-3 rounded-full bg-green-500 mr-2 animate-pulse"></div>
+                    <span class="font-code text-sm text-matrix">ALL SYSTEMS OPERATIONAL</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="text-center p-3">
+                    <div class="text-cyber-blue text-2xl mb-2">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="text-xs font-code">MAINFRAME</div>
+                    <div class="text-green-500 text-xs mt-1">ONLINE</div>
+                </div>
+                
+                <div class="text-center p-3">
+                    <div class="text-matrix text-2xl mb-2">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="text-xs font-code">DATABASES</div>
+                    <div class="text-green-500 text-xs mt-1">ONLINE</div>
+                </div>
+                
+                <div class="text-center p-3">
+                    <div class="text-cyber-purple text-2xl mb-2">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="text-xs font-code">FIREWALL</div>
+                    <div class="text-green-500 text-xs mt-1">ACTIVE</div>
+                </div>
+                
+                <div class="text-center p-3">
+                    <div class="text-cyber-blue text-2xl mb-2">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="text-xs font-code">NETWORK</div>
+                    <div class="text-green-500 text-xs mt-1">SECURE</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="py-12 text-center text-gray-600 text-sm">
+            <div class="mb-6">
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-mastodon"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-matrix transition duration-300">
+                        <i class="fab fa-keybase"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mb-2 font-code">
+                CYBERLOG v1.0.3 // ENCRYPTED CONNECTION: AES-256-GCM
+            </div>
+            <div>
+                &copy; 2023 CYBERLOG NETWORK. ALL SYSTEMS OPERATIONAL.
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Create binary rain effect
+        function createBinaryRain() {
+            const container = document.getElementById('binaryRain');
+            const digits = ['0', '1', '0', '1', '0', '1', '0', '1'];
+            const fontSize = 18;
+            
+            // Calculate how many digits we need
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const columns = Math.floor(width / fontSize);
+            const rows = Math.floor(height / fontSize);
+            const digitCount = columns * rows;
+            
+            // Create digits
+            for (let i = 0; i < digitCount; i++) {
+                const digit = document.createElement('div');
+                digit.className = 'binary-digit';
+                digit.textContent = digits[Math.floor(Math.random() * digits.length)];
+                
+                // Random position
+                const left = Math.floor(Math.random() * width);
+                const top = Math.floor(Math.random() * height);
+                digit.style.left = `${left}px`;
+                digit.style.top = `${top}px`;
+                
+                // Random animation duration and delay
+                const duration = 5 + Math.random() * 15;
+                const delay = Math.random() * 5;
+                digit.style.animationDuration = `${duration}s`;
+                digit.style.animationDelay = `${delay}s`;
+                
+                // Random opacity
+                digit.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                container.appendChild(digit);
+            }
+        }
+        
+        // Initialize effects
+        document.addEventListener('DOMContentLoaded', () => {
+            createBinaryRain();
+            
+            // Add glitch effect to 404 text periodically
+            const glitchText = document.querySelector('.glitch-effect');
+            setInterval(() => {
+                glitchText.style.animation = 'none';
+                setTimeout(() => {
+                    glitchText.style.animation = 'glitch 0.5s';
+                }, 10);
+            }, 8000);
+            
+            // Add hover effect to cyber cards
+            document.querySelectorAll('.cyber-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.boxShadow = '0 0 15px rgba(10, 255, 10, 0.3)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
